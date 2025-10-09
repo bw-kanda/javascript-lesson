@@ -69,18 +69,14 @@ sayWorld();
 
 
 //Q7 メソッド
-let newUser = {
-  ...user,
-  birthday: '2000-09-27',
-  sayHello() {
-    console.log("Hello！");
-  }
+user.birthday = '2000-09-27';
+
+user.sayHello = function() {
+  console.log('Hello!');
 };
 
-console.log(newUser);
-
-newUser.sayHello();
-
+user.sayHello();
+console.log(user);
 
 //Q8 引数
 let calc = {};
@@ -181,15 +177,12 @@ console.log(numbers);
 //Q5 for × if
 let mixed = [4, '2', 5, '8', '9', 0, 1];
 
-for (let i = 0; i < mixed.length; i++) {
-  let value = mixed[i];
-  if (typeof value === 'number') {
-    if (value % 2 === 0) {
-      console.log('even'); 
-    } else {
-      console.log('odd');  
-    }
+for (let value of mixed) {
+  if (typeof value === 'number' && value % 2 === 0) {
+    console.log('even');
+  } else if (typeof value === 'number' && value % 2 !== 0) {
+    console.log('odd');
   } else {
-    console.log('not number'); 
+    console.log('not number');
   }
 }
